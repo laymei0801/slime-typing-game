@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新手村：史萊姆</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="game">
+
+<!-- 遊戲管理 -->
+<section id="gameSettings">
+  <h2>⚙️ 遊戲設定</h2>
+
+  <p>重新開始會清除目前所有遊戲進度。</p>
+
+  <button id="resetGameBtn" type="button">
+    🔄 重新開始遊戲
+  </button>
+</section>
+
+<hr>
+
+
+<!-- 金幣顯示 -->
+<div class="money-panel">
+  💰 目前金幣：<span id="coins">0</span>
+</div>
+
+<section id="farm">
+  <h2>🏡 史萊姆農場</h2>
+
+  <p>農場容量：<span id="farmCapacity">0 / 5</span></p>
+
+  <div id="farmSlimes"></div>
+
+<h3>🏡 農場擴建</h3>
+
+<p>目前農場等級：Lv.<span id="farmLevel">1</span></p>
+
+<p id="upgradeInfo"></p>
+
+<button id="upgradeFarmBtn">擴建農場</button>
+
+<p id="upgradeMessage"></p>
+
+<h3>💰 史萊姆管理</h3>
+
+<p>可以出售不需要的史萊姆，回收部分金幣。</p>
+
+<div id="sellSlimes"></div>
+
+
+  <h3>💧 尚未採收的黏液</h3>
+  <div id="farmSlimeDrops"></div>
+
+  <p id="productionTimer">距離下次產生黏液：20 秒</p>
+
+  <button id="collectBtn">採收全部黏液</button>
+
+<!-- 自動採收器 -->
+<div id="autoCollector">
+  <h3>🤖 自動採收器</h3>
+
+  <p id="autoCollectorStatus">
+    尚未購買自動採收器
+  </p>
+
+  <button id="buyAutoCollectorBtn">
+    購買自動採收器（100 金幣）
+  </button>
+</div>
+
+
+  <h3>📦 倉庫</h3>
+  <div id="warehouse"></div>
+</section>
+
+<hr>
+
+<!-- 史萊姆訓練場 -->
+<section id="training">
+  <h2>🏋️ 史萊姆訓練場</h2>
+
+  <p>
+    訓練可以提升史萊姆的戰力與血量，
+    但是不會進化成其他顏色。
+  </p>
+
+  <!-- 尚未購買訓練場時顯示 -->
+  <div id="trainingLocked">
+    <p>🔒 尚未解鎖訓練場</p>
+    <p>建造費用：💰 100 金幣</p>
+
+    <button id="buyTrainingBtn">
+      建造訓練場
+    </button>
+  </div>
+
+  <!-- 購買後顯示 -->
+  <div id="trainingUnlocked" hidden>
+    <h3>選擇要訓練的史萊姆</h3>
+
+    <div id="trainingSlimes"></div>
+  </div>
+
+  <p id="trainingMessage"></p>
+</section>
+
+<hr>
+
+<section id="shop">
+  <h2>🛒 史萊姆商店</h2>
+
+  <h3>💰 出售黏液</h3>
+  <div id="sellDrops"></div>
+  <button id="sellAllBtn">出售全部黏液</button>
+
+  <h3>🟢 購買史萊姆</h3>
+  <div id="buySlimes"></div>
+
+  <p id="shopMessage"></p>
+</section>
+
+<hr>
+
+
+    <h1>🎮 新手村：史萊姆</h1>
+    <h2>⚔️ 打字戰鬥測試</h2>
+
+    <div id="setup">
+      <p>選擇打字語言：</p>
+      <select id="language">
+        <option value="en">英文</option>
+        <option value="zh">中文</option>
+      </select>
+
+      <p>選擇敵人難度：</p>
+      <select id="difficulty">
+        <option value="easy">簡單（8秒）</option>
+        <option value="normal">普通（7秒）</option>
+        <option value="hard">困難（6秒）</option>
+        <option value="hell">地獄（5秒）</option>
+      </select>
+
+
+<h3>選擇出戰史萊姆（最多3隻）</h3>
+
+<div id="teamSelection"></div>
+
+<p id="teamMessage"></p>
+
+      <button id="startBtn">開始戰鬥</button>
+    </div>
+
+    <section id="battle" hidden>
+      
+<div class="fighters">
+  <div class="fighter">
+    <h3>🟢 我方史萊姆</h3>
+    <div id="slimeTeam"></div>
+  </div>
+
+  <div class="fighter">
+    <h3>⚔️ 敵方人類</h3>
+    <div id="enemyTeam"></div>
+  </div>
+</div>
+
+
+      <p id="enemyTimer"></p>
+
+      <h3>請輸入以下文字</h3>
+      <div id="word"></div>
+
+      <form id="answerForm">
+        <input
+          id="answer"
+          type="text"
+          autocomplete="off"
+          placeholder="輸入答案後按 Enter"
+        >
+        <button type="submit">攻擊</button>
+      </form>
+
+      <p id="message"></p>
+      <p id="score">答對次數：0</p>
+
+      <button id="restartBtn">重新挑戰</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

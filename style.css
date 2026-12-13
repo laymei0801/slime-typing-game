@@ -1,0 +1,373 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, "Microsoft JhengHei", sans-serif;
+  background: #e6f5e8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game {
+  background: white;
+  width: 90%;
+  max-width: 650px;
+  padding: 25px;
+  text-align: center;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #0002;
+}
+
+h1 {
+  color: #328b54;
+}
+
+select, input, button {
+  padding: 12px;
+  margin: 8px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+select, input {
+  border: 1px solid #bbb;
+}
+
+button {
+  background: #43a66d;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #318653;
+}
+
+.fighters {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.fighter {
+  background: #f1f8f0;
+  padding: 15px;
+  border-radius: 12px;
+  flex: 1;
+}
+
+.emoji {
+  font-size: 60px;
+}
+
+#word {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2a7d4c;
+  background: #e9f8ed;
+  padding: 18px;
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+#answer {
+  width: 70%;
+  max-width: 350px;
+}
+
+#message {
+  min-height: 28px;
+  font-weight: bold;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 禁止選取戰鬥單字 */
+#word {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 每隻史萊姆及敵人的資訊 */
+.character {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* 血量條背景 */
+.hp-bar {
+    height: 12px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+/* 血量條 */
+.hp-fill {
+    height: 100%;
+    background: #4caf50;
+    transition: width 0.3s;
+}
+
+/* 已經倒下的角色 */
+.defeated {
+    opacity: 0.4;
+}
+
+.team-option {
+  display: block;
+  padding: 10px;
+  margin: 8px 0;
+  background: #f1f8f0;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.team-option:hover {
+  background: #dff3e3;
+}
+
+#teamMessage {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+/* 農場區域 */
+#farm {
+  background: #f0faef;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+/* 史萊姆清單 */
+#farmSlimes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+/* 單隻史萊姆 */
+.farm-slime {
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #cde8ce;
+}
+
+/* 黏液數量 */
+#farmSlimeDrops,
+#warehouse {
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+  line-height: 2;
+  margin-top: 10px;
+}
+
+#productionTimer {
+  color: #287c49;
+  font-weight: bold;
+}
+
+/* 金幣顯示 */
+.money-panel {
+  background: #fff3c4;
+  color: #8a6200;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* 商店區域 */
+#shop {
+  background: #fff8e8;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 25px 0;
+}
+
+/* 商店商品 */
+.shop-item {
+  background: white;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #eadab1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shop-item button {
+  margin: 0;
+}
+
+#shopMessage {
+  color: #a36a00;
+  font-weight: bold;
+  min-height: 25px;
+}
+
+/* 史萊姆出售列表 */
+#sellSlimes {
+  margin-top: 15px;
+}
+
+.sell-slime-item {
+  background: white;
+  border: 1px solid #cde8ce;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 出售按鈕 */
+.sell-slime-btn {
+  background: #df765e;
+}
+
+.sell-slime-btn:hover {
+  background: #bd5140;
+}
+
+/* 禁止操作的按鈕 */
+button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 擴建資訊 */
+#upgradeInfo,
+#upgradeMessage {
+  color: #287c49;
+  font-weight: bold;
+}
+
+/* 訓練場 */
+#training {
+  background: #eef1ff;
+  padding: 20px;
+  margin: 25px 0;
+  border-radius: 15px;
+}
+
+#training h2 {
+  color: #4755a5;
+}
+
+/* 訓練場中的史萊姆 */
+.training-slime {
+  background: white;
+  border: 1px solid #ccd3f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 訓練按鈕 */
+.training-slime button,
+#buyTrainingBtn {
+  background: #6174c9;
+}
+
+.training-slime button:hover:not(:disabled),
+#buyTrainingBtn:hover:not(:disabled) {
+  background: #4559ae;
+}
+
+#trainingMessage {
+  color: #4559ae;
+  font-weight: bold;
+}
+
+#trainingUnlocked[hidden],
+#trainingLocked[hidden] {
+  display: none !important;
+}
+
+/* 自動採收器 */
+#autoCollector {
+  background: #e9f7ff;
+  border: 1px solid #b8def5;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+#autoCollector h3 {
+  color: #2477a8;
+}
+
+#autoCollectorStatus {
+  font-weight: bold;
+  color: #2477a8;
+}
+
+#buyAutoCollectorBtn {
+  background: #328dc2;
+}
+
+#buyAutoCollectorBtn:hover:not(:disabled) {
+  background: #2373a2;
+}
+
+#buyAutoCollectorBtn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* 遊戲設定 */
+#gameSettings {
+  background: #f5f5f5;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 12px;
+}
+
+#gameSettings h2 {
+  color: #555;
+}
+
+#resetGameBtn {
+  background: #d9534f;
+  color: white;
+}
+
+#resetGameBtn:hover {
+  background: #b63c38;
+}
